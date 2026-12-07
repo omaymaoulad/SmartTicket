@@ -8,7 +8,7 @@ app_license = "mit"
 # Apps
 # ------------------
 
-# required_apps = []
+required_apps = ["erpnext"]
 
 # Each item in the list will be shown as an app in the apps page
 # add_to_apps_screen = [
@@ -34,7 +34,7 @@ app_license = "mit"
 # ------------------
 
 # include js, css files in header of desk.html
-# app_include_css = "/assets/smart_ticket/css/smart_ticket.css"
+app_include_css = "/assets/smart_ticket/css/smart_ticket.css"
 # app_include_js = "/assets/smart_ticket/js/smart_ticket.js"
 
 # include js, css files in header of web template
@@ -52,7 +52,7 @@ app_license = "mit"
 # page_js = {"page" : "public/js/file.js"}
 
 # include js in doctype views
-# doctype_js = {"doctype" : "public/js/doctype.js"}
+doctype_js = {"Issue": "public/js/issue.js"}
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_kanban_js = {"doctype" : "public/js/doctype_kanban.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
@@ -96,7 +96,7 @@ app_license = "mit"
 # ------------
 
 # before_install = "smart_ticket.install.before_install"
-# after_install = "smart_ticket.install.after_install"
+after_install = "smart_ticket.install.after_install"
 
 # Uninstallation
 # ------------
@@ -159,24 +159,34 @@ app_license = "mit"
 # ---------------
 # Hook on document methods and events
 
-# doc_events = {
+doc_events = {
+    "Issue": {
+        "before_insert": "smart_ticket.tickets.events.before_insert",
+        "validate": "smart_ticket.tickets.events.validate",
+        "after_insert": "smart_ticket.tickets.events.after_insert",
+    },
+    "Help Article": {
+        "on_update": "smart_ticket.ai.indexer.on_article_update",
+    },
+
 # 	"*": {
 # 		"on_update": "method",
 # 		"on_cancel": "method",
 # 		"on_trash": "method"
 # 	}
-# }
+}
 
 # Scheduled Tasks
 # ---------------
 
-# scheduler_events = {
+scheduler_events = {
 # 	"all": [
 # 		"smart_ticket.tasks.all"
 # 	],
-# 	"daily": [
+ 	"daily": [
 # 		"smart_ticket.tasks.daily"
-# 	],
+        "smart_ticket.ai.indexer.reindex_knowledge"
+ 	],
 # 	"hourly": [
 # 		"smart_ticket.tasks.hourly"
 # 	],
@@ -186,7 +196,7 @@ app_license = "mit"
 # 	"monthly": [
 # 		"smart_ticket.tasks.monthly"
 # 	],
-# }
+}
 
 # Testing
 # -------
