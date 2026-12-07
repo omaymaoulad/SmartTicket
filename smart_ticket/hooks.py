@@ -11,15 +11,15 @@ app_license = "mit"
 required_apps = ["erpnext"]
 
 # Each item in the list will be shown as an app in the apps page
-# add_to_apps_screen = [
-# 	{
-# 		"name": "smart_ticket",
-# 		"logo": "/assets/smart_ticket/logo.png",
-# 		"title": "Smart_Ticket",
-# 		"route": "/smart_ticket",
-# 		"has_permission": "smart_ticket.api.permission.has_app_permission",
-# 	}
-# ]
+add_to_apps_screen = [
+    {
+ 		"name": "smart_ticket",
+		"logo": "/assets/smart_ticket/logo.png",
+ 		"title": "Smart_Ticket",
+ 		"route": "/app/smart-ticket-test",
+ 		#"has_permission": "smart_ticket.api.permission.has_app_permission",
+ 	}
+ ]
 
 # The dock, the rail down the left of the desk, is a document rather than a hook. Author it in
 # Manage Dock on a developer-mode site and press Export to App, and it is written to
@@ -184,8 +184,8 @@ scheduler_events = {
 # 		"smart_ticket.tasks.all"
 # 	],
  	"daily": [
-# 		"smart_ticket.tasks.daily"
-        "smart_ticket.ai.indexer.reindex_knowledge"
+# 		"smart_ticket.tasks.daily",
+        "smart_ticket.ai.indexer.reindex_knowledge",
  	],
 # 	"hourly": [
 # 		"smart_ticket.tasks.hourly"
