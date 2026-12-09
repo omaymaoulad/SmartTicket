@@ -1,8 +1,7 @@
 import frappe
 from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
 from frappe.custom.doctype.property_setter.property_setter import make_property_setter
-from frappe.permissions import add_permission
- 
+from frappe.permissions import add_permission, update_permission_property
 PRIORITIES = ["Critique", "Haute", "Moyenne", "Basse"]
 ISSUE_TYPES = {
     "Hardware": "Ordinateur, écran, clavier, périphériques, panne matérielle.",
@@ -13,7 +12,7 @@ ISSUE_TYPES = {
     "Messagerie": "Outlook, envoi/réception, boîte pleine, configuration.",
     "Autre": "Demande ne correspondant à aucune catégorie.",
 }
-ROLES = ["Ticket Agent", "Ticket Manager"]
+ROLES = ["Ticket Agent", "Ticket Manager","Ticket Requester"]
 DEPARTMENTS = "IT\nRéseau\nSystèmes\nApplications"
  
  
@@ -28,6 +27,7 @@ def setup_all():
     create_issue_custom_fields()
     set_ticket_naming()
     set_ai_field_permissions()
+    set_issue_permissions()
     frappe.db.commit()
  
  
@@ -109,3 +109,21 @@ def set_ai_field_permissions():
     for role in ["Support Team", "Ticket Agent", "Ticket Manager", "System Manager"]:
         if frappe.db.exists("Role", role):
             add_permission("Issue", role, 1)
+
+
+def set_issue_permissions():
+    # Demandeur : crée et ne voit/modifie QUE ses propres tickets
+    add_permission("Issue", "Ticket Requester", 0)
+    for ptype in ("create", "read", "write", "if_owner"):
+        update_permission_property("Issue", "Ticket Requester", 0, ptype, 1)
+
+    # Le demandeur doit pouvoir choisir une catégorie et lire les articles d'aide
+    for dt in ("Issue Type", "Issue Priority", "Help Article", "Help Category"):
+        add_permission(dt, "Ticket Requester", 0)
+
+    # Agent et manager : accès complet au support
+    for role in ("Ticket Agent", "Ticket Manager"):
+        add_permission("Issue", role, 0)
+        for ptype in ("create", "read", "write", "email", "export", "report", "print", "share"):
+            update_permission_property("Issue", role, 0, ptype, 1)
+    update_permission_property("Issue", "Ticket Manager", 0, "delete", 1)

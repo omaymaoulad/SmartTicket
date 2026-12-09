@@ -95,7 +95,7 @@ doctype_js = {"Issue": "public/js/issue.js"}
 # Installation
 # ------------
 
-# before_install = "smart_ticket.install.before_install"
+#before_install = "smart_ticket.install.before_install"
 after_install = "smart_ticket.install.after_install"
 
 # Uninstallation
