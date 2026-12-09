@@ -14,9 +14,9 @@ required_apps = ["erpnext"]
 add_to_apps_screen = [
     {
  		"name": "smart_ticket",
-		"logo": "/assets/smart_ticket/logo.png",
+		"logo": "/assets/smart_ticket/logo.jpeg",
  		"title": "Smart_Ticket",
- 		"route": "/app/smart-ticket-test",
+ 		"route": "/app/smart-ticket-dashboard",
  		#"has_permission": "smart_ticket.api.permission.has_app_permission",
  	}
  ]
@@ -38,7 +38,7 @@ app_include_css = "/assets/smart_ticket/css/smart_ticket.css"
 # app_include_js = "/assets/smart_ticket/js/smart_ticket.js"
 
 # include js, css files in header of web template
-# web_include_css = "/assets/smart_ticket/css/smart_ticket.css"
+web_include_css = "/assets/smart_ticket/css/smart_ticket.css"
 # web_include_js = "/assets/smart_ticket/js/smart_ticket.js"
 
 # include custom scss in every website theme (without file extension ".scss")

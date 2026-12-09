@@ -5,12 +5,134 @@
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
-  "section_break_dyra"
+  "ia_tab",
+  "sec_flags",
+  "llm_enabled",
+  "rag_enabled",
+  "chatbot_enabled",
+  "fallback_rules_enabled",
+  "sec_ollama",
+  "ollama_url",
+  "llm_model",
+  "embed_model",
+  "col_rag",
+  "rag_top_k",
+  "min_similarity",
+  "llm_timeout_seconds",
+  "chat_history_size",
+  "sec_index",
+  "last_reindex",
+  "shortcuts_tab",
+  "shortcuts_html"
  ],
  "fields": [
   {
-   "fieldname": "section_break_dyra",
-   "fieldtype": "Section Break"
+   "fieldname": "ia_tab",
+   "fieldtype": "Tab Break",
+   "label": "Paramètres IA"
+  },
+  {
+   "fieldname": "sec_flags",
+   "fieldtype": "Section Break",
+   "label": "Activation"
+  },
+  {
+   "fieldname": "llm_enabled",
+   "fieldtype": "Check",
+   "label": "Activer l'IA (LLM)",
+   "default": "1"
+  },
+  {
+   "fieldname": "rag_enabled",
+   "fieldtype": "Check",
+   "label": "Activer le RAG",
+   "default": "1"
+  },
+  {
+   "fieldname": "chatbot_enabled",
+   "fieldtype": "Check",
+   "label": "Activer le chatbot",
+   "default": "1"
+  },
+  {
+   "fieldname": "fallback_rules_enabled",
+   "fieldtype": "Check",
+   "label": "Règles de secours",
+   "default": "1"
+  },
+  {
+   "fieldname": "sec_ollama",
+   "fieldtype": "Section Break",
+   "label": "Connexion Ollama"
+  },
+  {
+   "fieldname": "ollama_url",
+   "fieldtype": "Data",
+   "label": "URL d'Ollama",
+   "default": "http://host.docker.internal:11434"
+  },
+  {
+   "fieldname": "llm_model",
+   "fieldtype": "Data",
+   "label": "Modèle de chat",
+   "default": "qwen2.5:3b"
+  },
+  {
+   "fieldname": "embed_model",
+   "fieldtype": "Data",
+   "label": "Modèle d'embeddings",
+   "default": "nomic-embed-text"
+  },
+  {
+   "fieldname": "col_rag",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "rag_top_k",
+   "fieldtype": "Int",
+   "label": "Top K (RAG)",
+   "default": "4"
+  },
+  {
+   "fieldname": "min_similarity",
+   "fieldtype": "Float",
+   "label": "Similarité minimale",
+   "default": "0.45",
+   "precision": "2"
+  },
+  {
+   "fieldname": "llm_timeout_seconds",
+   "fieldtype": "Int",
+   "label": "Timeout LLM (s)",
+   "default": "90"
+  },
+  {
+   "fieldname": "chat_history_size",
+   "fieldtype": "Int",
+   "label": "Taille historique chat",
+   "default": "6"
+  },
+  {
+   "fieldname": "sec_index",
+   "fieldtype": "Section Break",
+   "label": "Indexation"
+  },
+  {
+   "fieldname": "last_reindex",
+   "fieldtype": "Datetime",
+   "label": "Dernière réindexation",
+   "read_only": 1
+  },
+  {
+   "fieldname": "shortcuts_tab",
+   "fieldtype": "Tab Break",
+   "label": "Raccourcis"
+  },
+  {
+   "fieldname": "shortcuts_html",
+   "fieldtype": "HTML",
+   "label": "Raccourcis",
+   "options": "<div style=\"display:flex;gap:8px;flex-wrap:wrap\"><a class=\"btn btn-default\" href=\"/app/ticket-rule\">Règles</a><a class=\"btn btn-default\" href=\"/app/service-level-agreement\">SLA</a><a class=\"btn btn-default\" href=\"/app/issue-type\">Catégories</a><a class=\"btn btn-default\" href=\"/app/issue-priority\">Priorités</a><a class=\"btn btn-default\" href=\"/app/support-agent\">Agents</a></div>"
   }
  ],
  "grid_page_length": 50,
@@ -18,43 +140,30 @@
  "issingle": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-09 09:50:19.594604",
+ "modified": "2026-12-09 16:00:00.000000",
  "modified_by": "Administrator",
  "module": "Smart_Ticket",
  "name": "Ticket Settings",
  "owner": "Administrator",
  "permissions": [
   {
-   "create": 1,
-   "delete": 1,
-   "email": 1,
-   "print": 1,
-   "read": 1,
    "role": "System Manager",
-   "share": 1,
+   "read": 1,
    "write": 1
   },
   {
-   "create": 1,
-   "delete": 1,
-   "email": 1,
-   "print": 1,
-   "read": 1,
    "role": "Ticket Manager",
-   "share": 1,
+   "read": 1,
    "write": 1
   },
   {
-   "email": 1,
-   "print": 1,
-   "read": 1,
    "role": "Ticket Agent",
-   "share": 1
+   "read": 1
   }
  ],
  "row_format": "Dynamic",
  "rows_threshold_for_grid_search": 20,
- "sort_field": "creation",
+ "sort_field": "modified",
  "sort_order": "DESC",
  "states": []
 }

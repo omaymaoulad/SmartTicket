@@ -1,0 +1,34 @@
+{
+ "content": null,
+ "creation": "2026-12-09 17:14:15.113776",
+ "docstatus": 0,
+ "doctype": "Page",
+ "idx": 0,
+ "modified": "2026-12-09 17:15:38.598377",
+ "modified_by": "Administrator",
+ "module": "Smart_Ticket",
+ "name": "smart-ticket-dashboard",
+ "owner": "Administrator",
+ "page_name": "smart-ticket-dashboard",
+ "roles": [
+  {
+   "role": "Administrator"
+  },
+  {
+   "role": "Ticket Agent"
+  },
+  {
+   "role": "Ticket Manager"
+  },
+  {
+   "role": "Support Team"
+  }
+ ],
+ "script": null,
+ "shared_page": 0,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0,
+ "title": "smart-ticket-dashboard",
+ "type": ""
+}
