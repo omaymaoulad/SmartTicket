@@ -52,7 +52,7 @@ web_include_css = "/assets/smart_ticket/css/smart_ticket.css"
 # page_js = {"page" : "public/js/file.js"}
 
 # include js in doctype views
-doctype_js = {"Issue": "public/js/issue.js"}
+doctype_js = {"Issue": "public/js/issue.js", "Ticket Settings": "public/js/ticket_settings.js"}
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_kanban_js = {"doctype" : "public/js/doctype_kanban.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
@@ -96,7 +96,7 @@ doctype_js = {"Issue": "public/js/issue.js"}
 # ------------
 
 #before_install = "smart_ticket.install.before_install"
-after_install = "smart_ticket.install.after_install"
+after_install = "smart_ticket.setup.install.after_install"
 
 # Uninstallation
 # ------------

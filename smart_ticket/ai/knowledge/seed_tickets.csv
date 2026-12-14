@@ -1,0 +1,7 @@
+subject,description,category,resolution
+Imprimante hors ligne,L'imprimante du bureau 3 n'imprime plus,Imprimante,Redémarrer le spouleur d'impression puis réinstaller le pilote
+VPN impossible,Erreur 691 à la connexion VPN,Réseau,Vérifier les identifiants puis réinstaller le client VPN
+Outlook ne reçoit plus,Aucun nouveau mail depuis ce matin,Messagerie,Recréer le profil Outlook et vérifier le quota de la boîte
+Compte bloqué,Trop de tentatives de connexion,Compte et accès,Déverrouiller le compte depuis la console d'administration
+Écran noir,Le PC démarre mais l'écran reste noir,Hardware,Vérifier le câble vidéo puis tester un autre écran
+Demande d'installation,Besoin de Visual Studio Code,Logiciel,Vérifier la liste des logiciels autorisés puis installer via le portail

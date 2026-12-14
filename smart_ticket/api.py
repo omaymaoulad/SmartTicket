@@ -65,3 +65,35 @@ def reanalyze_ticket(issue):
     frappe.enqueue("smart_ticket.tickets.events.analyze_ticket_job",
                    queue="long", issue_name=issue)
     return True
+@frappe.whitelist()
+def test_ollama():
+    frappe.only_for(["System Manager", "Ticket Manager"])
+    from smart_ticket.ai.ollama_client import health_check, OllamaError
+    try:
+        return {"ok": True, "models": health_check()}
+    except OllamaError:
+        return {"ok": False, "models": []}
+ 
+ 
+@frappe.whitelist()
+def reindex_now():
+    frappe.only_for(["System Manager", "Ticket Manager"])
+    frappe.enqueue("smart_ticket.ai.indexer.reindex_knowledge", queue="long")
+    return True
+@frappe.whitelist()
+def get_kb_overview(query=None):
+    frappe.has_permission("Help Article", "read", throw=True)
+    cats = frappe.get_all("Help Category", filters={"published": 1}, fields=["name"])
+    for c in cats:
+        c["count"] = frappe.db.count("Help Article", {"category": c.name, "published": 1})
+    out = {"categories": cats}
+    if query:
+        like = "%" + query + "%"
+        out["results"] = frappe.get_all("Help Article", filters={"published": 1},
+            or_filters=[["title", "like", like], ["content", "like", like]],
+            fields=["name", "title", "category"], limit=10)
+    else:
+        # Si le champ "helpful" n'existe pas sur votre version, triez par "modified desc"
+        out["popular"] = frappe.get_all("Help Article", filters={"published": 1},
+            fields=["name", "title"], order_by="helpful desc, modified desc", limit=5)
+    return out

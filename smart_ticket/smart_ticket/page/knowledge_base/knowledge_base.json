@@ -1,0 +1,32 @@
+{
+ "content": null,
+ "creation": "2026-12-14 18:12:57.219691",
+ "docstatus": 0,
+ "doctype": "Page",
+ "icon": "book",
+ "idx": 0,
+ "modified": "2026-12-14 18:12:57.219691",
+ "modified_by": "Administrator",
+ "module": "Smart_Ticket",
+ "name": "knowledge_base",
+ "owner": "Administrator",
+ "page_name": "knowledge_base",
+ "roles": [
+  {
+   "role": "Ticket Agent"
+  },
+  {
+   "role": "Ticket Manager"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
+ "script": null,
+ "shared_page": 0,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0,
+ "title": "Knowledge Base",
+ "type": ""
+}
