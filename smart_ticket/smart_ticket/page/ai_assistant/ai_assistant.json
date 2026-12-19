@@ -1,0 +1,16 @@
+{
+ "doctype": "Page",
+ "module": "Smart_Ticket",
+ "name": "ai-assistant",
+ "page_name": "ai-assistant",
+ "title": "Assistant IA",
+ "standard": "Yes",
+ "system_page": 0,
+ "roles": [
+  {"role": "Administrator"},
+  {"role": "Ticket Requester"},
+  {"role": "Ticket Agent"},
+  {"role": "Ticket Manager"},
+  {"role": "Support Team"}
+ ]
+}
