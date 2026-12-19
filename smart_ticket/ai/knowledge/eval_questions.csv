@@ -1,0 +1,31 @@
+question,expected_title,lang
+Comment réinitialiser mon mot de passe ?,Faq Password,fr
+"Mon compte est verrouillé après trop de tentatives, que dois-je faire ?",Faq Password,fr
+"I forgot my password, how can I reset it?",Faq Password,en
+كيف يمكنني إعادة تعيين كلمة المرور الخاصة بي؟,Faq Password,ar
+"nsit lmot de passe dyali, kifach nrje3o?",Faq Password,darija
+Erreur 691 lors de la connexion au VPN,Faq Vpn,fr
+Je n'arrive pas à me connecter au VPN depuis la maison,Faq Vpn,fr
+"The VPN client fails to connect, what should I check?",Faq Vpn,en
+"VPN ma khdamch, kifach n7el had l mochkil?",Faq Vpn,darija
+Le Wi-Fi est connecté mais je n'ai pas accès à Internet,Faq Network,fr
+Mon ordinateur n'accède plus au réseau de l'entreprise,Faq Network,fr
+لا يوجد اتصال بالإنترنت على جهاز الكمبيوتر الخاص بي,Faq Network,ar
+L'imprimante du bureau n'imprime plus,Faq Printer,fr
+Comment réinstaller le pilote d'une imprimante ?,Faq Printer,fr
+My printer shows offline and nothing prints,Faq Printer,en
+L'imprimante tire les documents bloqués dans la file d'attente,Faq Printer,fr
+Outlook ne reçoit plus de nouveaux e-mails,Faq Email,fr
+Comment recréer mon profil Outlook ?,Faq Email,fr
+My mailbox is full and I cannot send emails,Faq Email,en
+"Ma boîte mail est pleine, comment libérer de l'espace ?",Faq Email,fr
+Comment demander l'installation d'un nouveau logiciel ?,Faq Software,fr
+Quels logiciels sont autorisés sur les postes de l'entreprise ?,Faq Software,fr
+I need Visual Studio Code installed on my workstation,Faq Software,en
+Quel est le délai de prise en charge d'un ticket de priorité Critique ?,Sla Policy,fr
+What is the resolution time for a Low priority ticket?,Sla Policy,en
+Comment la priorité d'un ticket est-elle calculée à partir de l'impact et de l'urgence ?,Priority Rules,fr
+Quels mots-clés rendent un ticket critique automatiquement ?,Priority Rules,fr
+Quelles sont les catégories de tickets disponibles et leurs définitions ?,Categories,fr
+Quelles règles métier s'appliquent à la création et à la clôture d'un ticket ?,Business Rules,fr
+Le PC démarre mais l'écran reste noir,Écran noir,fr

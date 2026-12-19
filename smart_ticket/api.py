@@ -1,4 +1,5 @@
 import json
+
 import frappe
 from frappe import _
 from frappe.rate_limiter import rate_limit
@@ -97,3 +98,13 @@ def get_kb_overview(query=None):
         out["popular"] = frappe.get_all("Help Article", filters={"published": 1},
             fields=["name", "title"], order_by="helpful desc, modified desc", limit=5)
     return out
+@frappe.whitelist()
+@rate_limit(limit=20, seconds=60)
+def ask_assistant(message, conversation_id=None):
+    if not frappe.session.user or frappe.session.user == "Guest":
+        frappe.throw(_("Veuillez vous connecter."), frappe.PermissionError)
+    if not message or len(message) > 3000:
+        frappe.throw(_("Message vide ou trop long."))
+    from smart_ticket.ai.chatbot import answer_question
+    return answer_question(user=frappe.session.user, message=message.strip(),
+                           conversation_id=conversation_id)

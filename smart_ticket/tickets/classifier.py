@@ -21,6 +21,23 @@ def rule_based(text):
     return best, best_score
   
 def classify(text):
-    # Version initiale (phase 3) : règles seulement. La branche IA est ajoutée en phase 9.
+    settings = frappe.get_cached_doc("Ticket Settings")
+ 
+    if settings.llm_enabled and settings.rag_enabled:
+        try:
+            from smart_ticket.ai.rag import classify_with_rag
+            result = classify_with_rag(text)
+            if result:
+                return {
+                    "category": result["category"],
+                    "source": "ollama_rag",
+                    "explanation": result["explanation"],
+                    "solution": result["solution_suggestion"],
+                    "score": result["score"],           # pertinence des sources, PAS une probabilité
+                    "similar_json": result["similar_json"],
+                }
+        except Exception:
+            frappe.log_error(title="Smart Ticket : classification RAG en échec")
+ 
     category, score = rule_based(text)
-    return {"category": category, "confidence": round(score * 100, 1), "source": "rules"}
+    return {"category": category, "source": "rules", "score": round(score * 100, 1)}
