@@ -3,8 +3,8 @@
  "creation": "2026-12-09 17:14:15.113776",
  "docstatus": 0,
  "doctype": "Page",
- "idx": 0,
- "modified": "2026-12-09 17:15:38.598377",
+ "idx": 1,
+ "modified": "2026-12-23 03:30:45.372528",
  "modified_by": "Administrator",
  "module": "Smart_Ticket",
  "name": "smart-ticket-dashboard",
@@ -22,6 +22,9 @@
   },
   {
    "role": "Support Team"
+  },
+  {
+   "role": "Ticket Requester"
   }
  ],
  "script": null,
