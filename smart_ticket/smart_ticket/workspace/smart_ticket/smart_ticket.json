@@ -1,0 +1,75 @@
+{
+ "charts": [],
+ "content": "[{\"id\": \"wbXC2BZQ53\", \"type\": \"header\", \"data\": {\"text\": \"\\u003cspan class=\\\"h4\\\"\\u003eWelcome to the Smart Ticket workspace\\u003c/span\\u003e\", \"col\": 12}}, {\"id\": \"vtmtiUdQ_y\", \"type\": \"paragraph\", \"data\": {\"text\": \"Dashboard\", \"col\": 12}}, {\"id\": \"_Bd5-44SDN\", \"type\": \"paragraph\", \"data\": {\"text\": \"Tickets\", \"col\": 12}}, {\"id\": \"LF04AYDeMV\", \"type\": \"paragraph\", \"data\": {\"text\": \"My Tickets\", \"col\": 12}}, {\"id\": \"t90axFmz8N\", \"type\": \"paragraph\", \"data\": {\"text\": \"AI Assistant\", \"col\": 12}}, {\"id\": \"2-itIszecq\", \"type\": \"paragraph\", \"data\": {\"text\": \"Knowledge Base\", \"col\": 12}}, {\"id\": \"8n-DXTry7y\", \"type\": \"paragraph\", \"data\": {\"text\": \"Reports\", \"col\": 12}}]",
+ "creation": "2026-12-09 17:07:00.856589",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "ticket",
+ "idx": 0,
+ "indicator_color": "green",
+ "is_hidden": 0,
+ "label": "Smart Ticket",
+ "link_type": "DocType",
+ "links": [],
+ "modified": "2026-12-22 16:39:37.940661",
+ "modified_by": "Administrator",
+ "module": "Smart_Ticket",
+ "name": "Smart Ticket",
+ "number_cards": [],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [],
+ "sequence_id": 57.0,
+ "shortcuts": [
+  {
+   "doc_view": "",
+   "label": "Dashboard",
+   "link_to": "smart-ticket-dashboard",
+   "type": "Page"
+  },
+  {
+   "doc_view": "List",
+   "label": "Ticket",
+   "link_to": "Issue",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "List",
+   "label": "Mes tickets",
+   "link_to": "Issue",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "",
+   "label": "Base de connaissances",
+   "link_to": "knowledge_base",
+   "type": "Page"
+  },
+  {
+   "doc_view": "List",
+   "label": "R\u00e8gles de classification",
+   "link_to": "Ticket Rule",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "List",
+   "label": "Agents",
+   "link_to": "Support Agent",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "List",
+   "label": "Param\u00e8tres",
+   "link_to": "Ticket Settings",
+   "type": "DocType"
+  }
+ ],
+ "standard": 1,
+ "title": "Smart Ticket",
+ "type": "Workspace"
+}

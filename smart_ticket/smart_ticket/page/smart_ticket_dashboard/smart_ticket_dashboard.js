@@ -65,14 +65,39 @@ class SmartTicketDashboard {
   make_filters() {
     const me = this;
     const change = () => { me.start = 0; me.refresh(); };
-    this.f_search = this.page.add_field({ fieldname: "search", label: __("Rechercher"),
-      fieldtype: "Data", change });
-    this.f_status = this.page.add_field({ fieldname: "status", label: __("Statut"),
-      fieldtype: "Select", options: ["", "Open", "Replied", "On Hold", "Resolved", "Closed"], change });
-    this.f_type = this.page.add_field({ fieldname: "issue_type", label: __("Catégorie"),
-      fieldtype: "Link", options: "Issue Type", change });
-    this.f_agent = this.page.add_field({ fieldname: "agent", label: __("Agent"),
-      fieldtype: "Link", options: "User", change });
+    const $bar = $('<div class="st-filters" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px"></div>')
+      .insertBefore(this.$body);
+    const css = 'style="max-width:220px"';
+    const $search = $('<input type="text" class="form-control" ' + css +
+      ' placeholder="' + __("Rechercher un ticket...") + '">').appendTo($bar);
+    const $status = $('<select class="form-control" ' + css + "></select>").appendTo($bar);
+    const $type = $('<select class="form-control" ' + css + "></select>").appendTo($bar);
+    const $agent = $('<select class="form-control" ' + css + "></select>").appendTo($bar);
+
+    const fill = ($sel, rows) => rows.forEach(([v, label]) =>
+      $("<option></option>").val(v).text(label).appendTo($sel));
+    fill($status, [["", __("Tous les statuts")], ["Open", __("Ouvert")],
+      ["Replied", __("En cours")], ["On Hold", __("En attente")],
+      ["Resolved", __("Résolu")], ["Closed", __("Fermé")]]);
+    fill($type, [["", __("Toutes les catégories")]]);
+    fill($agent, [["", __("Tous les agents")]]);
+
+    frappe.db.get_list("Issue Type", { fields: ["name"], limit: 50 })
+      .then((rows) => fill($type, rows.map((r) => [r.name, r.name]))).catch(() => {});
+    frappe.db.get_list("Support Agent", { fields: ["user", "full_name"], limit: 50 })
+      .then((rows) => fill($agent, rows.map((r) => [r.user, r.full_name || r.user]))).catch(() => {});
+
+    let timer = null;
+    $search.on("input", () => { clearTimeout(timer); timer = setTimeout(change, 350); });
+    $status.on("change", change);
+    $type.on("change", change);
+    $agent.on("change", change);
+
+    // Même interface que l'ancien code : refresh() n'a pas besoin d'être modifié
+    this.f_search = { get_value: () => $search.val() };
+    this.f_status = { get_value: () => $status.val() };
+    this.f_type = { get_value: () => $type.val() };
+    this.f_agent = { get_value: () => $agent.val() };
   }
  
   refresh() {
