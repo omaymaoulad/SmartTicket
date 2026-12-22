@@ -1,5 +1,5 @@
 import frappe
-from frappe.utils import random_string
+from frappe.utils.password import update_password
  
 CATEGORIES = ["Procédures IT", "VPN & Réseau", "Imprimantes", "Comptes & Accès"]
  
@@ -78,12 +78,16 @@ def create_rules():
 def create_users():
     for email, full_name, role in USERS:
         if frappe.db.exists("User", email):
-            continue
-        user = frappe.get_doc({"doctype": "User", "email": email, "first_name": full_name,
-                               "send_welcome_email": 0, "enabled": 1,
-                               "new_password": "Test@" + random_string(8)})
-        user.append("roles", {"role": role})
-        user.insert(ignore_permissions=True)
+            user = frappe.get_doc("User", email)
+        else:
+            user = frappe.get_doc({"doctype": "User", "email": email, "first_name": full_name,
+                                   "send_welcome_email": 0, "enabled": 1,
+                                   "new_password": "Test@12345"})
+            user.insert(ignore_permissions=True)
+        update_password(email, "Test@12345")
+        if not frappe.db.exists("Has Role", {"parent": email, "role": role}):
+            user.append("roles", {"role": role})
+            user.save(ignore_permissions=True)
     if not frappe.db.exists("Support Agent", {"user": "agent@example.com"}):
         frappe.get_doc({"doctype": "Support Agent", "user": "agent@example.com",
                         "full_name": "Mohamed Khalil", "department": "IT",
@@ -92,6 +96,8 @@ def create_users():
  
  
 def run():
+    from smart_ticket.setup.install import create_issue_types
+    create_issue_types()
     create_help_content()
     create_rules()
     create_users()

@@ -1,20 +1,19 @@
 {
+ "app": "smart_ticket",
  "charts": [],
- "content": "[{\"id\": \"wbXC2BZQ53\", \"type\": \"header\", \"data\": {\"text\": \"\\u003cspan class=\\\"h4\\\"\\u003eWelcome to the Smart Ticket workspace\\u003c/span\\u003e\", \"col\": 12}}, {\"id\": \"vtmtiUdQ_y\", \"type\": \"paragraph\", \"data\": {\"text\": \"Dashboard\", \"col\": 12}}, {\"id\": \"_Bd5-44SDN\", \"type\": \"paragraph\", \"data\": {\"text\": \"Tickets\", \"col\": 12}}, {\"id\": \"LF04AYDeMV\", \"type\": \"paragraph\", \"data\": {\"text\": \"My Tickets\", \"col\": 12}}, {\"id\": \"t90axFmz8N\", \"type\": \"paragraph\", \"data\": {\"text\": \"AI Assistant\", \"col\": 12}}, {\"id\": \"2-itIszecq\", \"type\": \"paragraph\", \"data\": {\"text\": \"Knowledge Base\", \"col\": 12}}, {\"id\": \"8n-DXTry7y\", \"type\": \"paragraph\", \"data\": {\"text\": \"Reports\", \"col\": 12}}]",
- "creation": "2026-12-09 17:07:00.856589",
+ "content": "[{\"id\":\"smart-ticket-dashboard\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Dashboard\",\"col\":3}},{\"id\":\"smart-ticket-issues\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Tickets\",\"col\":3}},{\"id\":\"smart-ticket-my\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Mes tickets\",\"col\":3}},{\"id\":\"smart-ticket-assistant\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Assistant IA\",\"col\":3}},{\"id\":\"smart-ticket-kb\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Base de connaissances\",\"col\":3}},{\"id\":\"smart-ticket-rules\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Règles de classification\",\"col\":3}},{\"id\":\"smart-ticket-agents\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Agents\",\"col\":3}},{\"id\":\"smart-ticket-settings\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Paramètres\",\"col\":3}}]",
+ "creation": "2026-12-22 12:31:00.000000",
  "custom_blocks": [],
  "docstatus": 0,
  "doctype": "Workspace",
  "for_user": "",
  "hide_custom": 0,
- "icon": "ticket",
+ "icon": "headset",
  "idx": 0,
- "indicator_color": "green",
  "is_hidden": 0,
  "label": "Smart Ticket",
- "link_type": "DocType",
  "links": [],
- "modified": "2026-12-22 16:39:37.940661",
+ "modified": "2026-12-22 12:31:00.000000",
  "modified_by": "Administrator",
  "module": "Smart_Ticket",
  "name": "Smart Ticket",
@@ -23,51 +22,33 @@
  "parent_page": "",
  "public": 1,
  "quick_lists": [],
- "roles": [],
- "sequence_id": 57.0,
+ "restrict_to_domain": "",
+ "roles": [
+  {"role": "Desk User"},
+  {"role": "Ticket Requester"},
+  {"role": "Ticket Agent"},
+  {"role": "Ticket Manager"}
+ ],
+ "sequence_id": 30.0,
  "shortcuts": [
-  {
-   "doc_view": "",
-   "label": "Dashboard",
-   "link_to": "smart-ticket-dashboard",
-   "type": "Page"
-  },
-  {
-   "doc_view": "List",
-   "label": "Ticket",
-   "link_to": "Issue",
-   "type": "DocType"
-  },
-  {
-   "doc_view": "List",
-   "label": "Mes tickets",
-   "link_to": "Issue",
-   "type": "DocType"
-  },
-  {
-   "doc_view": "",
-   "label": "Base de connaissances",
-   "link_to": "knowledge_base",
-   "type": "Page"
-  },
-  {
-   "doc_view": "List",
-   "label": "R\u00e8gles de classification",
-   "link_to": "Ticket Rule",
-   "type": "DocType"
-  },
-  {
-   "doc_view": "List",
-   "label": "Agents",
-   "link_to": "Support Agent",
-   "type": "DocType"
-  },
-  {
-   "doc_view": "List",
-   "label": "Param\u00e8tres",
-   "link_to": "Ticket Settings",
-   "type": "DocType"
-  }
+  {"color": "Blue", "doc_view": "", "label": "Dashboard", "link_to": "smart-ticket-dashboard", "type": "Page"},
+  {"color": "Grey", "doc_view": "List", "label": "Tickets", "link_to": "Issue", "type": "DocType"},
+  {"color": "Grey", "doc_view": "List", "label": "Mes tickets", "link_to": "Issue", "type": "DocType"},
+  {"color": "Grey", "doc_view": "", "label": "Assistant IA", "link_to": "ai-assistant", "type": "Page"},
+  {"color": "Grey", "doc_view": "", "label": "Base de connaissances", "link_to": "knowledge-base", "type": "Page"},
+  {"color": "Grey", "doc_view": "List", "label": "Règles de classification", "link_to": "Ticket Rule", "type": "DocType"},
+  {"color": "Grey", "doc_view": "List", "label": "Agents", "link_to": "Support Agent", "type": "DocType"},
+  {"color": "Grey", "doc_view": "List", "label": "Paramètres", "link_to": "Ticket Settings", "type": "DocType"}
+ ],
+ "sidebar_items": [
+  {"child": 0, "collapsible": 1, "icon": "layout-dashboard", "indent": 0, "keep_closed": 0, "label": "Dashboard", "link_to": "smart-ticket-dashboard", "link_type": "Page", "open_in_new_tab": 0, "show_arrow": 0, "type": "Link"},
+  {"child": 0, "collapsible": 1, "icon": "ticket", "indent": 0, "keep_closed": 0, "label": "Tickets", "link_to": "Issue", "link_type": "DocType", "open_in_new_tab": 0, "show_arrow": 0, "type": "Link"},
+  {"child": 0, "collapsible": 1, "icon": "user", "indent": 0, "keep_closed": 0, "label": "Mes tickets", "link_to": "Issue", "link_type": "DocType", "open_in_new_tab": 0, "show_arrow": 0, "type": "Link"},
+  {"child": 0, "collapsible": 1, "icon": "bot", "indent": 0, "keep_closed": 0, "label": "Assistant IA", "link_to": "ai-assistant", "link_type": "Page", "open_in_new_tab": 0, "show_arrow": 0, "type": "Link"},
+  {"child": 0, "collapsible": 1, "icon": "book-open", "indent": 0, "keep_closed": 0, "label": "Base de connaissances", "link_to": "knowledge-base", "link_type": "Page", "open_in_new_tab": 0, "show_arrow": 0, "type": "Link"},
+  {"child": 0, "collapsible": 1, "icon": "waypoints", "indent": 0, "keep_closed": 0, "label": "Règles de classification", "link_to": "Ticket Rule", "link_type": "DocType", "open_in_new_tab": 0, "show_arrow": 0, "type": "Link"},
+  {"child": 0, "collapsible": 1, "icon": "users", "indent": 0, "keep_closed": 0, "label": "Agents", "link_to": "Support Agent", "link_type": "DocType", "open_in_new_tab": 0, "show_arrow": 0, "type": "Link"},
+  {"child": 0, "collapsible": 1, "icon": "settings", "indent": 0, "keep_closed": 0, "label": "Paramètres", "link_to": "Ticket Settings", "link_type": "DocType", "open_in_new_tab": 0, "show_arrow": 0, "type": "Link"}
  ],
  "standard": 1,
  "title": "Smart Ticket",

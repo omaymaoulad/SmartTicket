@@ -1,40 +1,73 @@
-### Smart_Ticket
+# Smart Ticket
 
-gestion des tickets
+Smart Ticket étend ERPNext/Frappe avec la classification des tickets,
+l'affectation automatique, l'assistant IA/RAG, le tableau de bord, la base de
+connaissances et le portail demandeur.
 
-### Installation
+## Prérequis
 
-You can install this app using the [bench](https://github.com/frappe/bench) CLI:
+- Frappe et ERPNext version 16
+- Python pris en charge par Frappe
+- Ollama avec les modèles configurés dans Ticket Settings
+- ChromaDB
 
-```bash
-cd $PATH_TO_YOUR_BENCH
-bench get-app $URL_OF_THIS_REPO --branch version-16
-bench install-app smart_ticket
-```
-
-### Contributing
-
-This app uses `pre-commit` for code formatting and linting. Please [install pre-commit](https://pre-commit.com/#installation) and enable it for this repository:
+## Installation
 
 ```bash
-cd apps/smart_ticket
-pre-commit install
+cd frappe-bench
+bench get-app /workspace/development/frappe-bench/apps/smart_ticket
+bench --site development.localhost install-app smart_ticket
+bench --site development.localhost migrate
+bench build --app smart_ticket
+bench --site development.localhost clear-cache
 ```
 
-Pre-commit is configured to use the following tools for checking and formatting your code:
+## Ollama
 
-- ruff
-- eslint
-- prettier
-- pyupgrade
-### CI
+```bash
+ollama pull qwen3:8b
+ollama pull nomic-embed-text
+ollama serve
+```
 
-This app can use GitHub Actions for CI. The following workflows are configured:
+Configurez l'URL Ollama dans **Smart Ticket > Paramètres > Paramètres IA**.
 
-- CI: Installs this app and runs unit tests on every push to `develop` branch.
-- Linters: Runs [Frappe Semgrep Rules](https://github.com/frappe/semgrep-rules) and [pip-audit](https://pypi.org/project/pip-audit/) on every pull request.
+## Données de démonstration
 
+```bash
+bench --site development.localhost execute smart_ticket.setup.seed.run
+bench --site development.localhost execute smart_ticket.setup.demo_tickets.run --kwargs "{'count': 40}"
+bench --site development.localhost execute smart_ticket.ai.indexer.reindex_knowledge
+bench --site development.localhost set-password demandeur@example.com Test@12345
+bench --site development.localhost set-password agent@example.com Test@12345
+bench --site development.localhost set-password manager@example.com Test@12345
+```
 
-### License
+Les mots de passe ci-dessus sont réservés aux démonstrations locales.
 
-mit
+## Mise en route
+
+```bash
+bench start
+```
+
+## Tests et évaluation
+
+```bash
+bench --site development.localhost run-tests --app smart_ticket
+bench --site development.localhost execute smart_ticket.ai.evaluate.recall_at_k
+bench --site development.localhost execute smart_ticket.ai.evaluate.classification_accuracy
+bench --site development.localhost execute smart_ticket.ai.evaluate.latency --kwargs "{'n': 5}"
+```
+
+## Sauvegarde
+
+```bash
+bench --site development.localhost backup --with-files
+```
+
+L'index est dans `sites/development.localhost/private/smart_ticket_chroma`.
+
+## Licence
+
+MIT

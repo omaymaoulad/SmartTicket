@@ -28,3 +28,8 @@ def reset_collection():
 def delete_source(collection, source_type, source_id):
     collection.delete(where={"$and": [
         {"source_type": source_type}, {"source_id": source_id}]})
+
+
+def collection_count():
+    """Return the number of indexed passages as a CLI/API-friendly integer."""
+    return get_collection().count()

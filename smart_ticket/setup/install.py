@@ -26,9 +26,42 @@ def setup_all():
     create_issue_types()
     create_issue_custom_fields()
     set_ticket_naming()
+    set_issue_form()
     set_ai_field_permissions()
     set_issue_permissions()
     frappe.db.commit()
+
+
+def set_issue_form():
+    labels = {
+        "subject": "Sujet",
+        "issue_type": "Catégorie",
+        "priority": "Priorité",
+        "description": "Description",
+        "raised_by": "Demandeur",
+        "resolution_details": "Solution appliquée",
+    }
+    for fieldname, label in labels.items():
+        make_property_setter("Issue", fieldname, "label", label, "Data")
+
+    hidden_fields = (
+        "customer",
+        "company",
+        "contact",
+        "project",
+        "product",
+        "service_level_agreement",
+        "service_level",
+        "agreement_status",
+        "first_response_time",
+        "resolution_time",
+    )
+    for fieldname in hidden_fields:
+        if frappe.get_meta("Issue").has_field(fieldname):
+            make_property_setter("Issue", fieldname, "hidden", "1", "Check")
+
+    make_property_setter("Issue", "priority", "read_only", "1", "Check")
+    make_property_setter("Issue", "quick_entry", "default", "1", "Check")
  
  
 def create_roles():

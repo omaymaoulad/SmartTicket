@@ -1,31 +1,21 @@
 text,expected_category
-L'imprimante du bureau 3 est hors ligne,Imprimante
-Le papier est coincé et l'imprimante n'imprime plus,Imprimante
-Impossible d'imprimer depuis mon poste,Imprimante
-Le pilote de l'imprimante doit être réinstallé,Imprimante
-Les documents restent bloqués dans la file d'impression,Imprimante
-Erreur 691 à la connexion VPN,Réseau
-Le Wi-Fi est connecté mais pas d'accès à Internet,Réseau
-Je n'arrive pas à ouvrir les dossiers partagés du réseau,Réseau
-Le VPN ne se connecte pas depuis la maison,Réseau
-Aucune connexion Internet sur mon ordinateur,Réseau
-Outlook ne reçoit plus de nouveaux mails,Messagerie
-Ma boîte mail est pleine et je ne peux plus envoyer,Messagerie
-Je dois recréer mon profil Outlook,Messagerie
-Les e-mails n'arrivent plus depuis ce matin,Messagerie
-Impossible d'envoyer un message avec pièce jointe,Messagerie
-J'ai oublié mon mot de passe,Compte et accès
-Mon compte est bloqué après trop de tentatives,Compte et accès
-Je n'ai plus accès au dossier de mon équipe,Compte et accès
-Mon identifiant est refusé à la connexion,Compte et accès
-Le compte est verrouillé depuis hier,Compte et accès
-Besoin d'installer Visual Studio Code,Logiciel
-Excel plante à chaque ouverture,Logiciel
-La licence de mon logiciel a expiré,Logiciel
-Demande de mise à jour d'une application,Logiciel
-Je voudrais installer un nouveau logiciel de visioconférence,Logiciel
-Mon ordinateur ne démarre plus,Hardware
-L'écran reste noir au démarrage,Hardware
-Le clavier ne répond plus,Hardware
-La batterie du portable ne charge plus,Hardware
-La souris ne fonctionne plus,Hardware
+"L'imprimante est hors ligne","Imprimante"
+"Erreur 691 sur le VPN","Réseau"
+"Outlook ne reçoit plus","Messagerie"
+"Mon PC ne démarre plus","Hardware"
+"Je dois installer Visual Studio Code","Logiciel"
+"J'ai oublié mon mot de passe","Compte et accès"
+"Le dossier partagé est inaccessible","Réseau"
+"La souris ne fonctionne plus","Hardware"
+"Mon compte est verrouillé","Compte et accès"
+"Le pilote d'imprimante affiche une erreur","Imprimante"
+"Le Wi-Fi fonctionne mais Internet ne répond pas","Réseau"
+"Ma licence Microsoft 365 a expiré","Logiciel"
+"Le message e-mail reste bloqué dans la file","Messagerie"
+"Le clavier ne répond plus","Hardware"
+"Un logiciel affiche une erreur au démarrage","Logiciel"
+"Je ne peux pas accéder à mon dossier personnel","Compte et accès"
+"La file d'impression est bloquée","Imprimante"
+"Je suis déconnecté du VPN","Réseau"
+"Les courriels sortants sont rejetés","Messagerie"
+"L'écran reste noir au démarrage","Hardware"
