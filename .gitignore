@@ -4,7 +4,7 @@ __pycache__/
 *$py.class
 *.pyc
 *.py~
-
+*.sqlite3
 # Distribution / packaging
 .Python
 build/
@@ -23,7 +23,7 @@ wheels/
 *.egg
 tags
 MANIFEST
-
+smart_ticket_chroma/
 # Environments
 .env
 .venv

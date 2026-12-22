@@ -24,22 +24,35 @@ def _post(path, payload, timeout=None):
  
  
 def embed_texts(texts, model=None):
-    model = model or _settings().embed_model
-    data = _post("/api/embed", {"model": model, "input": texts})
-    return data["embeddings"]
+    model = model or (_settings().embed_model or "nomic-embed-text")
+    try:
+        data = _post("/api/embed", {"model": model, "input": texts})
+        return data["embeddings"]
+    except OllamaError:
+        # Compatibility with older Ollama versions that expose /api/embeddings.
+        for candidate in (model, "nomic-embed-text", "nomic-embed-text:latest"):
+            candidate_embeddings = []
+            try:
+                for text in texts:
+                    data = _post("/api/embeddings", {"model": candidate, "prompt": text})
+                    candidate_embeddings.append(data["embedding"])
+                return candidate_embeddings
+            except OllamaError:
+                continue
+        raise OllamaError("Modèle d'embeddings Ollama indisponible")
  
  
 def chat_json(messages, model=None):
-    model = model or _settings().llm_model
+    model = model or (_settings().llm_model or "qwen2.5:3b")
     data = _post("/api/chat", {
-        "model": model, "messages": messages, "stream": False, "format": "json",
+        "model": model, "messages": messages, "stream": False,
         "keep_alive": "10m", "options": {"temperature": 0},
     })
     return data["message"]["content"]
  
  
 def chat_text(messages, model=None):
-    model = model or _settings().llm_model
+    model = model or (_settings().llm_model or "qwen2.5:3b")
     data = _post("/api/chat", {
         "model": model, "messages": messages, "stream": False,
         "keep_alive": "10m", "options": {"temperature": 0.2},

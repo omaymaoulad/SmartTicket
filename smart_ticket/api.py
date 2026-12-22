@@ -94,9 +94,8 @@ def get_kb_overview(query=None):
             or_filters=[["title", "like", like], ["content", "like", like]],
             fields=["name", "title", "category"], limit=10)
     else:
-        # Si le champ "helpful" n'existe pas sur votre version, triez par "modified desc"
         out["popular"] = frappe.get_all("Help Article", filters={"published": 1},
-            fields=["name", "title"], order_by="helpful desc, modified desc", limit=5)
+            fields=["name", "title"], order_by="modified desc", limit=5)
     return out
 @frappe.whitelist()
 @rate_limit(limit=20, seconds=60)
